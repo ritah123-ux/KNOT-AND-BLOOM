@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knot &amp; Bloom – Custom Handmade Orders</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <span class="blob b1"></span><span class="blob b2"></span>
+    <h1>🧶 Knot &amp; Bloom</h1>
+    <p>Book an appointment for your custom handmade orders.</p>
+    <div class="chips">
+      <span>🧶 Crochet</span><span>🧵 Knitwear</span><span>👜 Basket bags</span><span>📿 Jewelry</span>
+    </div>
+  </header>
+
+  <main>
+    <form id="orderForm" action="php/submit.php" method="POST" novalidate>
+
+      <section class="step">
+        <h2><b>1</b> About you</h2>
+        <div class="row">
+          <div class="field">
+            <label for="full_name">Full name</label>
+            <input type="text" id="full_name" name="full_name" placeholder="e.g. Amina Otieno">
+            <span class="error"></span>
+          </div>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" name="phone" placeholder="07XXXXXXXX">
+            <span class="error"></span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com">
+            <span class="error"></span>
+          </div>
+          <div class="field">
+            <label for="county">Delivery county</label>
+            <select id="county" name="county">
+              <option value="">-- Select county --</option>
+              <option>Nairobi</option><option>Kiambu</option><option>Nakuru</option>
+              <option>Mombasa</option><option>Kisumu</option><option>Uasin Gishu</option>
+              <option>Machakos</option><option>Nyeri</option><option>Other</option>
+            </select>
+            <span class="error"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="step">
+        <h2><b>2</b> Your handmade piece</h2>
+        <div class="row">
+          <div class="field">
+            <label for="item">Item</label>
+            <select id="item" name="item">
+              <option value="" data-price="0">-- Choose a handmade item --</option>
+              <option data-price="1800">Crochet top</option>
+              <option data-price="2500">Knitted sweater</option>
+              <option data-price="2200">Basket bag</option>
+              <option data-price="900">Beaded jewelry set</option>
+              <option data-price="600">Crochet beanie</option>
+            </select>
+            <span class="error"></span>
+          </div>
+          <div class="field">
+            <label for="quantity">Quantity</label>
+            <input type="number" id="quantity" name="quantity" min="1" max="20" value="1">
+            <span class="error"></span>
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend>Pick your colour</legend>
+          <div class="swatches">
+            <label class="swatch"><input type="radio" name="color" value="Terracotta"><span style="background:#c8553d"></span>Terracotta</label>
+            <label class="swatch"><input type="radio" name="color" value="Ocean Blue"><span style="background:#2a6f97"></span>Ocean Blue</label>
+            <label class="swatch"><input type="radio" name="color" value="Forest Green"><span style="background:#386641"></span>Forest Green</label>
+            <label class="swatch"><input type="radio" name="color" value="Sunflower"><span style="background:#f2b705"></span>Sunflower</label>
+            <label class="swatch"><input type="radio" name="color" value="Cream"><span style="background:#f1e6d0"></span>Cream</label>
+          </div>
+          <span class="error"></span>
+        </fieldset>
+      </section>
+
+      <section class="step">
+        <h2><b>3</b> Finishing touches</h2>
+        <div class="field">
+          <label for="needed_by">Needed by <small>(at least 7 days ahead)</small></label>
+          <input type="date" id="needed_by" name="needed_by">
+          <span class="error"></span>
+        </div>
+
+        <fieldset class="field">
+          <legend>Extras <small>(optional)</small></legend>
+          <label class="option"><input type="checkbox" name="extras[]" value="Gift wrap"> 🎁 Gift wrap <em>+KES 150</em></label>
+          <label class="option"><input type="checkbox" name="extras[]" value="Personalised tag"> 🏷️ Personalised tag <em>+KES 200</em></label>
+        </fieldset>
+
+        <div class="field">
+          <label for="notes">Design notes <small>(optional)</small></label>
+          <textarea id="notes" name="notes" rows="3" maxlength="250" placeholder="Size, pattern, anything special..."></textarea>
+          <small id="counter">0 / 250</small>
+        </div>
+      </section>
+
+      <div id="totalBox" class="total">Estimated total: KES 0</div>
+      <button type="submit">Place order 🌸</button>
+    </form>
+  </main>
+
+  <footer>Handmade with love in Kenya 🌸 &copy; 2026 Knot &amp; Bloom</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
