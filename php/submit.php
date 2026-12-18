@@ -195,15 +195,101 @@ try {
     // Commit the transaction
     $conn->commit();
 
-    // Display success message
-    echo "<h1>Order submitted successfully!</h1>";
-    echo "<p>Thank you, " . clean($full_name) . ".</p>";
-    echo "<p>Your booking number is: " . $booking_id . "</p>";
-    echo "<p>Product: " . clean($item) . "</p>";
-    echo "<p>Quantity: " . $quantity . "</p>";
-    echo "<p>Estimated total: KES " .
-         number_format($total_price, 2) . "</p>";
-    echo '<a href="../index.html">Return to Knot & Bloom</a>';
+
+// Display success message
+echo '
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation | Knot & Bloom</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: Arial, sans-serif;
+            background-color: #f8f3ed;
+            color: #49382f;
+        }
+
+        .confirmation-container {
+            max-width: 550px;
+            margin: 40px auto;
+            padding: 35px;
+            background: #ffffff;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .success-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: #e5efe5;
+            color: #47734b;
+            font-size: 38px;
+            line-height: 65px;
+        }
+
+        h1 {
+            color: #47734b;
+            font-size: 27px;
+            margin-bottom: 25px;
+        }
+
+        .order-details {
+            margin: 25px 0;
+            padding: 20px;
+            background: #faf7f2;
+            border-radius: 10px;
+            text-align: left;
+            line-height: 1.9;
+        }
+
+        .return-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 13px 25px;
+            background: #47734b;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        .return-link:hover {
+            background: #355b39;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="confirmation-container">
+
+        <div class="success-icon">&#10003;</div>
+
+        <h1>Order submitted successfully!</h1>
+
+        <p>Thank you, ' . clean($full_name) . '.</p>
+
+        <div class="order-details">
+            <p>Your booking number is: ' . $booking_id . '</p>
+            <p>Product: ' . clean($item) . '</p>
+            <p>Quantity: ' . $quantity . '</p>
+            <p>Estimated total: KES ' .
+            number_format($total_price, 2) . '</p>
+        </div>
+
+        <a class="return-link" href="../index.html">
+            Return to Knot & Bloom
+        </a>
+
+    </div>
+</body>
+</html>';
 
 } catch (Throwable $e) {
 
